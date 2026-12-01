@@ -1,0 +1,35 @@
+START
+
+    OUTPUT "Enter your first name:"
+    INPUT First_Name
+
+    OUTPUT "Enter your last name:"
+    INPUT Last_Name
+
+    OUTPUT "Enter the number of characters (5-15):"
+    INPUT Number_Of_Characters
+
+    WHILE Number_Of_Characters < 5 OR Number_Of_Characters > 15
+        OUTPUT "Invalid number. Please enter a number between 5 and 15:"
+        INPUT Number_Of_Characters
+    ENDWHILE
+
+    SET Random_Characters = ""
+
+    FOR Count = 1 TO Number_Of_Characters
+        SET Random_Character = RANDOM CHARACTER FROM A TO Z
+        SET Random_Characters = Random_Characters + Random_Character
+    ENDFOR
+
+    OUTPUT "Type the following characters:"
+    OUTPUT Random_Characters
+
+    OUTPUT "Press enter when you are ready to start typing"
+
+    START TIMER
+
+    INPUT User_Input
+
+    STOP TIMER
+
+END
